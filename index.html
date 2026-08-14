@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oza Maanav Maheshkumar | Portfolio</title>
+
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Space Grotesk', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        },
+                        dark: {
+                            bg: '#0b0f19',
+                            card: '#111827',
+                            border: '#1f2937',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom Scrollbar & Animations */
+        
+         ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+         ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+         ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+        
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .glassmorphism {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-dark-bg dark:text-slate-100 font-sans transition-colors duration-300 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- ================================================================= -->
+    <!-- TOP NAVIGATION BAR & THEME TOGGLE                                 -->
+    <!-- ================================================================= -->
+    <header class="fixed top-0 left-0 right-0 z-40 px-6 py-4 glassmorphism bg-white/75 dark:bg-dark-bg/80 border-b border-slate-200/80 dark:border-dark-border/80">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <a href="#hero" class="font-heading font-bold text-xl tracking-tight text-brand-600 dark:text-indigo-400">
+        OM<span class="text-slate-400 dark:text-slate-600">.</span>
+      </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#about" class="nav-link hover:text-brand-600 dark:hover:text-indigo-400 transition-colors">About</a>
+                <a href="#certificates" class="nav-link hover:text-brand-600 dark:hover:text-indigo-400 transition-colors">Certificates</a>
+                <a href="#projects" class="nav-link hover:text-brand-600 dark:hover:text-indigo-400 transition-colors">Projects</a>
+                <a href="#contact" class="nav-link hover:text-brand-600 dark:hover:text-indigo-400 transition-colors">Contact</a>
+            </nav>
+
+            <!-- Theme Switcher -->
+            <div class="flex items-center space-x-3">
+                <button id="theme-toggle" class="p-2.5 rounded-full border border-slate-200 dark:border-dark-border hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none" aria-label="Toggle Dark Mode">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-600"></i>
+        </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================================================================= -->
+    <!-- HERO SECTION                                                      -->
+    <!-- ================================================================= -->
+    <section id="hero" class="min-h-screen flex flex-col justify-center items-center text-center px-6 pt-20 relative">
+        <div class="max-w-3xl mx-auto space-y-6 fade-up">
+            <!-- Profile Avatar -->
+            <div class="relative w-36 h-36 mx-auto rounded-full p-1 bg-gradient-to-tr from-brand-600 via-indigo-400 to-purple-500 shadow-xl shadow-brand-500/10">
+                <img id="hero-img" src="" alt="Profile Image" class="w-full h-full object-cover rounded-full bg-slate-200 dark:bg-slate-800" />
+            </div>
+
+            <!-- Hero Titles -->
+            <div>
+                <span class="inline-block py-1 px-3 rounded-full text-xs font-semibold tracking-wide bg-brand-50 text-brand-600 dark:bg-indigo-950/60 dark:text-indigo-400 border border-brand-100 dark:border-indigo-900/50 mb-3">
+          Available for Opportunities
+        </span>
+                <h1 id="hero-name" class="text-4xl sm:text-5xl md:text-6xl font-heading font-bold tracking-tight text-slate-900 dark:text-white"></h1>
+                <p id="hero-tagline" class="mt-4 text-lg sm:text-xl text-slate-600 dark:text-slate-300 font-normal leading-relaxed"></p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center justify-center gap-4 pt-2">
+                <a href="#projects" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-medium text-sm transition-all shadow-lg shadow-brand-600/25">
+          View Projects
+        </a>
+                <a href="#contact" class="px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-sm transition-all">
+          Contact Me
+        </a>
+            </div>
+        </div>
+
+        <!-- Scroll Down Arrow -->
+        <a href="#about" class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors" aria-label="Scroll Down">
+            <i data-lucide="chevron-down" class="w-6 h-6"></i>
+        </a>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- SECTION 1: ABOUT ME                                               -->
+    <!-- ================================================================= -->
+    <section id="about" class="py-24 px-6 border-t border-slate-200/60 dark:border-dark-border/60">
+        <div class="max-w-5xl mx-auto space-y-16">
+            <div class="text-center space-y-2 fade-up">
+                <h2 class="text-3xl font-heading font-bold tracking-tight">About Me</h2>
+                <p class="text-slate-500 dark:text-slate-400 text-sm">Background, qualifications, and core proficiencies</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                <!-- Left: Summary & Qualifications (7 cols) -->
+                <div class="md:col-span-7 space-y-6 fade-up">
+                    <div class="p-6 rounded-2xl bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border space-y-4 shadow-sm">
+                        <h3 class="font-heading font-semibold text-lg flex items-center gap-2">
+                            <i data-lucide="user" class="w-5 h-5 text-brand-600 dark:text-indigo-400"></i> Profile Overview
+                        </h3>
+                        <p id="about-intro" class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed"></p>
+                    </div>
+
+                    <!-- Qualifications -->
+                    <div class="p-6 rounded-2xl bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border space-y-4 shadow-sm">
+                        <h3 class="font-heading font-semibold text-lg flex items-center gap-2">
+                            <i data-lucide="graduation-cap" class="w-5 h-5 text-brand-600 dark:text-indigo-400"></i> Education
+                        </h3>
+                        <div id="qualifications-list" class="space-y-4"></div>
+                    </div>
+                </div>
+
+                <!-- Right: CGPA Stat Badge & Skills (5 cols) -->
+                <div class="md:col-span-5 space-y-6 fade-up">
+                    <!-- CGPA Card -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-indigo-500/10 via-purple-500/5 to-transparent border border-indigo-200/50 dark:border-indigo-900/40 text-center space-y-3 shadow-sm relative overflow-hidden">
+                        <span class="text-xs uppercase font-bold tracking-wider text-brand-600 dark:text-indigo-400">Academic Standing</span>
+                        <div id="cgpa-value" class="text-5xl font-heading font-bold text-slate-900 dark:text-white"></div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Latest Semester CGPA</p>
+                        <button onclick="openModal('marksheet')" class="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all shadow-sm">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+              View Marksheet
+            </button>
+                    </div>
+
+                    <!-- Languages -->
+                    <div class="p-6 rounded-2xl bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border space-y-4 shadow-sm">
+                        <h4 class="text-sm font-semibold tracking-wide uppercase text-slate-400 dark:text-slate-500">Languages & Tools</h4>
+                        <div class="space-y-3">
+                            <div>
+                                <p class="text-xs text-slate-500 mb-1.5">Programming & Tech</p>
+                                <div id="tech-badges" class="flex flex-wrap gap-1.5"></div>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 mb-1.5">Spoken</p>
+                                <div id="spoken-badges" class="flex flex-wrap gap-1.5"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Beyond Academics -->
+                    <div class="p-6 rounded-2xl bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border space-y-2 shadow-sm">
+                        <h4 class="font-heading font-semibold text-sm flex items-center gap-2">
+                            <i data-lucide="compass" class="w-4 h-4 text-brand-600 dark:text-indigo-400"></i> Beyond Academics
+                        </h4>
+                        <p id="beyond-academics" class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- SECTION 2: CERTIFICATES                                           -->
+    <!-- ================================================================= -->
+    <section id="certificates" class="py-24 px-6 bg-slate-100/50 dark:bg-dark-card/30 border-t border-slate-200/60 dark:border-dark-border/60">
+        <div class="max-w-5xl mx-auto space-y-12">
+            <div class="text-center space-y-2 fade-up">
+                <h2 class="text-3xl font-heading font-bold tracking-tight">Certifications</h2>
+                <p class="text-slate-500 dark:text-slate-400 text-sm">Verified credentials, industry simulations, and training</p>
+            </div>
+
+            <div id="certificates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- SECTION 3: PROJECTS                                               -->
+    <!-- ================================================================= -->
+    <section id="projects" class="py-24 px-6 border-t border-slate-200/60 dark:border-dark-border/60">
+        <div class="max-w-5xl mx-auto space-y-12">
+            <div class="text-center space-y-2 fade-up">
+                <h2 class="text-3xl font-heading font-bold tracking-tight">Featured Projects</h2>
+                <p class="text-slate-500 dark:text-slate-400 text-sm">Applied work in Data Science, Data Analysis, and Systems</p>
+            </div>
+
+            <!-- Project Category Navigation Tabs -->
+            <div class="flex justify-center fade-up">
+                <div class="inline-flex p-1 rounded-xl bg-slate-200/70 dark:bg-dark-card border border-slate-200 dark:border-dark-border" role="tablist">
+                    <button onclick="filterProjects('all')" class="project-tab px-4 py-2 rounded-lg text-xs font-semibold transition-all active-tab bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm" data-category="all">All</button>
+                    <button onclick="filterProjects('analytics')" class="project-tab px-4 py-2 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" data-category="analytics">Data Analysis</button>
+                    <button onclick="filterProjects('datascience')" class="project-tab px-4 py-2 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" data-category="datascience">Data Science</button>
+                    <button onclick="filterProjects('other')" class="project-tab px-4 py-2 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" data-category="other">Other Projects</button>
+                </div>
+            </div>
+
+            <!-- Project Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- SECTION 4: CONTACT & FOOTER                                       -->
+    <!-- ================================================================= -->
+    <section id="contact" class="py-24 px-6 bg-slate-100/50 dark:bg-dark-card/30 border-t border-slate-200/60 dark:border-dark-border/60">
+        <div class="max-w-3xl mx-auto space-y-12 text-center fade-up">
+            <div class="space-y-3">
+                <h2 class="text-3xl font-heading font-bold tracking-tight">Let's Connect</h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm max-w-md mx-auto">
+                    Have an opportunity, collaboration, or question? Feel free to reach out directly through any of the channels below.
+                </p>
+            </div>
+
+            <!-- Contact Channels Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
+                <!-- Email Item -->
+                <div class="p-5 rounded-2xl bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border flex items-center justify-between shadow-sm">
+                    <div class="flex items-center space-x-3 overflow-hidden">
+                        <div class="p-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-brand-600 dark:text-indigo-400">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </div>
+                        <div class="truncate">
+                            <p class="text-xs text-slate-400">Email Address</p>
+                            <a id="contact-email" href="#" class="text-xs font-semibold text-slate-800 dark:text-slate-200 hover:underline"></a>
+                        </div>
+                    </div>
+                    <button onclick="copyToClipboard('email')" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 transition" title="Copy Email">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+          </button>
+                </div>
+
+                <!-- Phone Item -->
+                <div class="p-5 rounded-2xl bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border flex items-center justify-between shadow-sm">
+                    <div class="flex items-center space-x-3 overflow-hidden">
+                        <div class="p-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-brand-600 dark:text-indigo-400">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                        </div>
+                        <div class="truncate">
+                            <p class="text-xs text-slate-400">Phone Number</p>
+                            <a id="contact-phone" href="#" class="text-xs font-semibold text-slate-800 dark:text-slate-200 hover:underline"></a>
+                        </div>
+                    </div>
+                    <button onclick="copyToClipboard('phone')" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 transition" title="Copy Phone">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+          </button>
+                </div>
+            </div>
+
+            <!-- LinkedIn CTA -->
+            <div>
+                <a id="linkedin-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-all shadow-lg shadow-brand-600/25">
+                    <i data-lucide="linkedin" class="w-4 h-4"></i> Message me on LinkedIn
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 border-t border-slate-200 dark:border-dark-border text-center text-xs text-slate-400">
+        <p>&copy; <span id="year"></span> Oza Maanav Maheshkumar. All rights reserved.</p>
+    </footer>
+
+    <!-- ================================================================= -->
+    <!-- LIGHTBOX / MODAL                                                  -->
+    <!-- ================================================================= -->
+    <div id="modal" class="fixed inset-0 z-50 bg-black/80 glassmorphism hidden items-center justify-center p-4" onclick="closeModal()">
+        <div class="relative max-w-4xl w-full bg-white dark:bg-dark-card rounded-2xl overflow-hidden shadow-2xl border border-slate-800 p-2" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center px-4 py-2 border-b border-slate-200 dark:border-dark-border">
+                <h4 id="modal-title" class="text-sm font-semibold">Document Viewer</h4>
+                <button onclick="closeModal()" class="p-1 rounded-md text-slate-400 hover:text-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+            </div>
+            <div class="p-4 flex items-center justify-center max-h-[80vh] overflow-auto">
+                <img id="modal-img" src="" alt="Viewer Content" class="rounded-lg object-contain max-h-[70vh] w-auto shadow-sm" />
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 px-4 py-2 rounded-lg bg-slate-900 text-white text-xs shadow-xl opacity-0 transition-opacity pointer-events-none">
+        Copied to clipboard!
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- DATA CONFIGURATION & CONTROLLER SCRIPT                            -->
+    <!-- ================================================================= -->
+    <script>
+        /* =================================================================
+               MASTER DATA CONFIGURATION
+               Update your personal information, links, and assets here.
+            ================================================================= */
+        const PORTFOLIO_DATA = {
+            name: "Oza Maanav Maheshkumar",
+            tagline: "Computer Engineering Student | Data Science & Analytics Enthusiast",
+            heroImage: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400", // Replace with your photo path
+
+            about: {
+                intro: "Passionate Computer Engineering student specializing in Data Science and Machine Learning. Focused on turning complex data into actionable insights and developing intelligent algorithmic solutions.",
+                education: [{
+                    degree: "B.E. in Computer Engineering",
+                    institution: "LDRP Institute of Technology and Research (LDRP-ITR)",
+                    year: "2023 - 2027"
+                }],
+                cgpa: "6.85",
+                marksheetImage: "https://images.unsplash.com/photo-1589330694653-ded6df03f754?auto=format&fit=crop&q=80&w=800", // Replace with marksheet image path
+                techStack: ["Python", "SQL", "Scikit-Learn", "Pandas", "NumPy", "Power BI", "JavaScript", "Tailwind CSS"],
+                spokenLanguages: ["English", "Hindi", "Gujarati"],
+                beyondAcademics: "Avid cricket follower and sports analytics enthusiast. Passionate about exploring real-world data pipelines and strategic gaming systems."
+            },
+
+            certificates: [{
+                title: "Data Analytics Job Simulation",
+                issuer: "Deloitte",
+                image: "https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?auto=format&fit=crop&q=80&w=600"
+            }, {
+                title: "Python for Data Science & ML",
+                issuer: "Online Certification",
+                image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=600"
+            }],
+
+            projects: [{
+                category: "analytics",
+                title: "Zomato Restaurant Data EDA",
+                description: "Exploratory Data Analysis and feature engineering on restaurant datasets to identify dining trends and price drivers.",
+                tech: ["Python", "Pandas", "Matplotlib", "Seaborn"],
+                github: "https://github.com/",
+                live: "https://github.com/"
+            }, {
+                category: "datascience",
+                title: "Predictive Analytics Model",
+                description: "Machine learning workflow classifying patterns and predicting trends using robust evaluation metrics.",
+                tech: ["Python", "Scikit-Learn", "NumPy"],
+                github: "https://github.com/",
+                live: "https://github.com/"
+            }, {
+                category: "other",
+                title: "Digital Pharmacy Management System",
+                description: "Full-cycle management system with structured workflow architectures, inventory monitoring, and record keeping.",
+                tech: ["JavaScript", "HTML/CSS", "Database"],
+                github: "https://github.com/",
+                live: "https://github.com/"
+            }],
+
+            contact: {
+                email: "maanav.oza@example.com", // Update with your email
+                phone: "+91 9876543210", // Update with your phone number
+                linkedin: "https://linkedin.com/in/" // Update with your LinkedIn handle
+            }
+        };
+
+        /* =================================================================
+           RENDER APPLICATION DATA
+        ================================================================= */
+        document.addEventListener("DOMContentLoaded", () => {
+            // Set Hero Data
+            document.getElementById("hero-name").textContent = PORTFOLIO_DATA.name;
+            document.getElementById("hero-tagline").textContent = PORTFOLIO_DATA.tagline;
+            document.getElementById("hero-img").src = PORTFOLIO_DATA.heroImage;
+            document.getElementById("year").textContent = new Date().getFullYear();
+
+            // Set About Data
+            document.getElementById("about-intro").textContent = PORTFOLIO_DATA.about.intro;
+            document.getElementById("cgpa-value").textContent = PORTFOLIO_DATA.about.cgpa;
+            document.getElementById("beyond-academics").textContent = PORTFOLIO_DATA.about.beyondAcademics;
+
+            // Render Qualifications
+            const qualContainer = document.getElementById("qualifications-list");
+            qualContainer.innerHTML = PORTFOLIO_DATA.about.education.map(item => `
+        <div class="border-l-2 border-brand-500 pl-4 space-y-0.5">
+          <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-200">${item.degree}</h4>
+          <p class="text-xs text-slate-500">${item.institution}</p>
+          <span class="inline-block text-[11px] font-medium text-brand-600 dark:text-indigo-400">${item.year}</span>
+        </div>
+      `).join('');
+
+            // Render Badges
+            document.getElementById("tech-badges").innerHTML = PORTFOLIO_DATA.about.techStack.map(t =>
+                `<span class="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded text-xs">${t}</span>`
+            ).join('');
+
+            document.getElementById("spoken-badges").innerHTML = PORTFOLIO_DATA.about.spokenLanguages.map(l =>
+                `<span class="px-2 py-0.5 bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-900/40 text-brand-600 dark:text-indigo-300 rounded text-xs">${l}</span>`
+            ).join('');
+
+            // Render Certificates
+            const certContainer = document.getElementById("certificates-grid");
+            certContainer.innerHTML = PORTFOLIO_DATA.certificates.map((cert, index) => `
+        <div class="fade-up group bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-dark-border overflow-hidden shadow-sm hover:shadow-md transition">
+          <div class="h-44 overflow-hidden bg-slate-100 dark:bg-slate-800 cursor-pointer relative" onclick="openModal('cert', '${cert.image}', '${cert.title}')">
+            <img src="${cert.image}" alt="${cert.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white">
+              <span class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-black/60 glassmorphism">View Certificate</span>
+            </div>
+          </div>
+          <div class="p-5 space-y-1">
+            <h4 class="font-heading font-semibold text-sm tracking-tight text-slate-800 dark:text-slate-200">${cert.title}</h4>
+            <p class="text-xs text-slate-500">${cert.issuer}</p>
+          </div>
+        </div>
+      `).join('');
+
+            // Render Projects
+            renderProjects('all');
+
+            // Contact Links
+            const emailEl = document.getElementById("contact-email");
+            emailEl.textContent = PORTFOLIO_DATA.contact.email;
+            emailEl.href = `mailto:${PORTFOLIO_DATA.contact.email}`;
+
+            const phoneEl = document.getElementById("contact-phone");
+            phoneEl.textContent = PORTFOLIO_DATA.contact.phone;
+            phoneEl.href = `tel:${PORTFOLIO_DATA.contact.phone}`;
+
+            document.getElementById("linkedin-btn").href = PORTFOLIO_DATA.contact.linkedin;
+
+            // Initialize Lucide Icons
+            lucide.createIcons();
+
+            // Scroll Animations Observer
+            initScrollAnimations();
+        });
+
+        /* =================================================================
+           PROJECT FILTER LOGIC
+        ================================================================= */
+        function renderProjects(category) {
+            const grid = document.getElementById("projects-grid");
+            const filtered = category === 'all' ?
+                PORTFOLIO_DATA.projects :
+                PORTFOLIO_DATA.projects.filter(p => p.category === category);
+
+            grid.innerHTML = filtered.map(p => `
+        <div class="fade-up visible bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-dark-border p-6 flex flex-col justify-between space-y-4 hover:-translate-y-1 transition duration-200 shadow-sm">
+          <div class="space-y-3">
+            <h3 class="font-heading font-semibold text-base text-slate-900 dark:text-white">${p.title}</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${p.description}</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${p.tech.map(t => `<span class="px-2 py-0.5 rounded text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium">${t}</span>`).join('')}
+            </div>
+          </div>
+          <div class="flex items-center gap-3 pt-3 border-t border-slate-100 dark:border-dark-border/60">
+            <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-indigo-400">
+              <i data-lucide="github" class="w-3.5 h-3.5"></i> GitHub
+            </a>
+            <a href="${p.live}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 dark:text-indigo-400 hover:underline">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Live Demo
+            </a>
+          </div>
+        </div>
+      `).join('');
+      
+      lucide.createIcons();
+    }
+
+    function filterProjects(cat) {
+      document.querySelectorAll(".project-tab").forEach(btn => {
+        if(btn.dataset.category === cat) {
+          btn.classList.add("bg-white", "dark:bg-slate-800", "text-slate-900", "dark:text-white", "shadow-sm");
+          btn.classList.remove("text-slate-600", "dark:text-slate-400");
+        } else {
+          btn.classList.remove("bg-white", "dark:bg-slate-800", "text-slate-900", "dark:text-white", "shadow-sm");
+          btn.classList.add("text-slate-600", "dark:text-slate-400");
+        }
+      });
+      renderProjects(cat);
+    }
+
+    /* =================================================================
+       THEME TOGGLE
+    ================================================================= */
+    const themeToggleBtn = document.getElementById("theme-toggle");
+    const storedTheme = localStorage.getItem("theme");
+    const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+    if (storedTheme === "dark" || (!storedTheme && systemPrefersDark)) {
+      document.documentElement.classList.add("dark");
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      localStorage.setItem("theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+    });
+
+    /* =================================================================
+       MODAL / LIGHTBOX
+    ================================================================= */
+    function openModal(type, src, title) {
+      const modal = document.getElementById("modal");
+      const img = document.getElementById("modal-img");
+      const modalTitle = document.getElementById("modal-title");
+
+      if (type === 'marksheet') {
+        img.src = PORTFOLIO_DATA.about.marksheetImage;
+        modalTitle.textContent = "Latest Semester Marksheet (CGPA: " + PORTFOLIO_DATA.about.cgpa + ")";
+      } else {
+        img.src = src;
+        modalTitle.textContent = title || "Certificate Viewer";
+      }
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    /* =================================================================
+       UTILITIES (Clipboard & Animations)
+    ================================================================= */
+    function copyToClipboard(field) {
+      const text = field === 'email' ? PORTFOLIO_DATA.contact.email : PORTFOLIO_DATA.contact.phone;
+      navigator.clipboard.writeText(text);
+      const toast = document.getElementById("toast");
+      toast.classList.remove("opacity-0");
+      setTimeout(() => toast.classList.add("opacity-0"), 2000);
+    }
+
+    function initScrollAnimations() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll(".fade-up").forEach(el => observer.observe(el));
+    }
+    </script>
+</body>
+
+</html>
